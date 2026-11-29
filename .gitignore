@@ -1,0 +1,4 @@
+/ref
+/test/host/test_dwin
+/test/host/test_dwin.exe
+*.o

@@ -1,19 +1,27 @@
-// Example 3: Set and Get Register
+// Write a value to a display variable and read it back.
+// Variable pointer 0x1000 can be any numeric variable of your DGUS project.
 #include <DwinDgus.h>
 
-DwinDgus lcd(Serial1);
+DwinDgus lcd(Serial1);          // Mega / Leonardo / STM32. Use Serial2 on ESP32.
+
+static const uint16_t VP_VALUE = 0x1000;
 
 void setup() {
+  Serial.begin(115200);
   Serial1.begin(115200);
   lcd.begin();
-  lcd.setRegister(0x1000, 1234); // Set register at 0x1000 to 1234
-  delay(100);
-  uint16_t value = lcd.getRegister(0x1000); // Read back the value
-  Serial.begin(9600);
-  Serial.print("Register 0x1000 value: ");
-  Serial.println(value);
+
+  lcd.writeWord(VP_VALUE, 1234);
+
+  uint16_t value = 0;
+  const DwinStatus st = lcd.readWord(VP_VALUE, value);   // waits up to 100 ms (setTimeout)
+  if (st == DWIN_OK) {
+    Serial.print(F("VP 0x1000 = "));
+    Serial.println(value);
+  } else {
+    Serial.println(F("read failed - no reply from the display"));
+  }
 }
 
 void loop() {
-  // Nothing here
 }

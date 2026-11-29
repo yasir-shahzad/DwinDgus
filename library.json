@@ -1,0 +1,23 @@
+{
+  "name": "DwinDgus",
+  "version": "1.0.0",
+  "description": "Arduino library for DWIN DGUS II / T5L serial displays: variables, text, pages, touch events, backlight and sound.",
+  "keywords": "dwin, dgus, t5l, hmi, display, touch, serial",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yasir-shahzad/DwinDgus.git"
+  },
+  "authors": [
+    {
+      "name": "Yasir Shahzad",
+      "email": "Yasirshahzad918@gmail.com",
+      "maintainer": true
+    }
+  ],
+  "license": "MIT",
+  "frameworks": "arduino",
+  "platforms": "*",
+  "examples": [
+    "examples/*/*.ino"
+  ]
+}

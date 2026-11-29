@@ -1,30 +1,104 @@
 #######################################
-# Syntax DWIN DGUS Display
+# Syntax Coloring Map For DwinDgus
 #######################################
 
 #######################################
 # Datatypes (KEYWORD1)
 #######################################
 
-DWIN                        KEYWORD1
-dwinHMI                     KEYWORD1
+DwinDgus	KEYWORD1
+DwinFrame	KEYWORD1
+DwinStatus	KEYWORD1
+DwinTextEnd	KEYWORD1
+VarCallback	KEYWORD1
 
 #######################################
 # Methods and Functions (KEYWORD2)
 #######################################
 
-init                        KEYWORD2
-getVersion                  KEYWORD2
-setBrightness               KEYWORD2
-getPage                     KEYWORD2
-setPage                     KEYWORD2
-setValue                    KEYWORD2
-getValue                    KEYWORD2
-setQRCode                   KEYWORD2
-listen                      KEYWORD2
-
+begin	KEYWORD2
+poll	KEYWORD2
+setTimeout	KEYWORD2
+setFrameTimeout	KEYWORD2
+setWriteGap	KEYWORD2
+setAckMode	KEYWORD2
+setCallback	KEYWORD2
+attachHandler	KEYWORD2
+detachHandler	KEYWORD2
+lastFrame	KEYWORD2
+framesReceived	KEYWORD2
+framesDropped	KEYWORD2
+framesSent	KEYWORD2
+writeWord	KEYWORD2
+writeInt16	KEYWORD2
+writeDWord	KEYWORD2
+writeInt32	KEYWORD2
+writeWords	KEYWORD2
+writeBytes	KEYWORD2
+writeFixed	KEYWORD2
+fillWords	KEYWORD2
+clearWords	KEYWORD2
+writeText	KEYWORD2
+writeTextf	KEYWORD2
+writeTextFloat	KEYWORD2
+clearText	KEYWORD2
+writeTextList	KEYWORD2
+readWords	KEYWORD2
+readWord	KEYWORD2
+readInt16	KEYWORD2
+readDWord	KEYWORD2
+readText	KEYWORD2
+writeRegister	KEYWORD2
+readRegister	KEYWORD2
+setPage	KEYWORD2
+getPage	KEYWORD2
+setBrightness	KEYWORD2
+setBacklight	KEYWORD2
+getBrightness	KEYWORD2
+sleep	KEYWORD2
+wake	KEYWORD2
+playSound	KEYWORD2
+setVolume	KEYWORD2
+reset	KEYWORD2
+ping	KEYWORD2
+sendData	KEYWORD2
+readData	KEYWORD2
+setRegister	KEYWORD2
+getRegister	KEYWORD2
+wordCount	KEYWORD2
+word	KEYWORD2
+int16	KEYWORD2
+dword	KEYWORD2
 
 #######################################
 # Constants (LITERAL1)
 #######################################
 
+DWIN_OK	LITERAL1
+DWIN_TIMEOUT	LITERAL1
+DWIN_BAD_ARG	LITERAL1
+DWIN_TOO_LARGE	LITERAL1
+DWIN_NO_ACK	LITERAL1
+DWIN_TEXT_RAW	LITERAL1
+DWIN_TEXT_FFFF	LITERAL1
+DWIN_CMD_WRITE_REG	LITERAL1
+DWIN_CMD_READ_REG	LITERAL1
+DWIN_CMD_WRITE_VAR	LITERAL1
+DWIN_CMD_READ_VAR	LITERAL1
+DWIN_VP_RESET	LITERAL1
+DWIN_VP_BRIGHTNESS	LITERAL1
+DWIN_VP_LED_CONFIG	LITERAL1
+DWIN_VP_PAGE_SET	LITERAL1
+DWIN_VP_SOUND	LITERAL1
+DWIN_VP_VOLUME	LITERAL1
+DWIN_REG_PAGE	LITERAL1
+DWIN_COLOR_BLACK	LITERAL1
+DWIN_COLOR_WHITE	LITERAL1
+DWIN_COLOR_RED	LITERAL1
+DWIN_COLOR_GREEN	LITERAL1
+DWIN_COLOR_BLUE	LITERAL1
+DWIN_COLOR_YELLOW	LITERAL1
+DWIN_COLOR_GRAY	LITERAL1
+DWIN_RGB565	LITERAL1
+DWIN_MAX_PAYLOAD	LITERAL1
+DWIN_MAX_HANDLERS	LITERAL1
