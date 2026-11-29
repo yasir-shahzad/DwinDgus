@@ -1,27 +1,26 @@
 /*
  * DwinDgus - Example 3: 3D printer dashboard (simulated)
  *
- * A compact version of what the CR-10S Pro V2 firmware does with its DGUS
+ * A compact version of what a real printer firmware does with its DGUS
  * display: temperatures, print progress and time, an SD card file list, status
  * icons, touch handling for stop / pause / resume, target temperatures and file
  * selection.  The printer itself is simulated so the sketch runs on any board.
  *
- * The variable pointers come from the profile header DwinProfileCR10SPro.h, so
- * the sketch works on a display loaded with that DGUS project.  For your own
- * display keep the structure and replace the addresses.
+ * The variable pointers live in PrinterMap.h and belong to one specific DGUS
+ * project.  For your own display keep the structure and replace the addresses.
  *
  * Patterns shown here that are worth copying:
  *   - one handler per touch address (attachHandler) instead of a giant switch
  *   - values are only sent when they change (saves serial bandwidth)
  *   - a text field is cleared by writing it with its full field size
- *   - file names are centred in the field with leading spaces (like Marlin does)
+ *   - file names are centred in the field with leading spaces (common practice on printer displays)
  *   - fixed-point values (Z offset * 100)
  *
  * Wiring: see example 1.
  */
 
 #include <DwinDgus.h>
-#include <DwinProfileCR10SPro.h>
+#include "PrinterMap.h"
 
 #if defined(ESP32)
   #define DWIN_PORT Serial2
@@ -36,7 +35,7 @@
   static void dwinPortBegin() { Serial1.begin(115200); }
 #endif
 
-using namespace cr10spro;
+using namespace pmap;
 
 DwinDgus lcd(DWIN_PORT);
 
@@ -135,7 +134,7 @@ void onBedTarget(uint16_t, const uint16_t* w, uint8_t n, void*) {
   if (n) printer.bedTarget = constrain((int16_t)w[0], 0, 100);
 }
 
-// 1 = cool nozzle, 2 = cool bed (values used by the CR-10S Pro screens)
+// 1 = cool nozzle, 2 = cool bed (values used by this example project)
 void onCooldown(uint16_t, const uint16_t* w, uint8_t n, void*) {
   if (n == 0) return;
   if (w[0] == 1) { printer.nozzleTarget = 0; lcd.writeWord(NOZZLE_TARGET, 0); }
@@ -214,7 +213,7 @@ void setup() {
 
   // ---- same start-up sequence as the printer firmware ----
   lcd.setBrightness(100);
-  lcd.writeText(MACHINE_VERSION, "CR-10S Pro V2", 20);
+  lcd.writeText(MACHINE_VERSION, "3D Printer", 20);
   lcd.writeText(SOFTWARE_VERSION, "Demo 1.0", 20);
   lcd.writeText(PRINTER_SIZE, "300 X 300 X 400", 20);
   lcd.writeFixed(Z_OFFSET, 0.0f, 2);                     // Z offset is sent * 100

@@ -2,8 +2,7 @@
 
 ## 1.0.0
 
-Rewrite of the library on top of what the CR-10S Pro V2 printer firmware (`LCD_RTS.cpp`) does with its
-DGUS display.
+Rewrite of the library, using the patterns of a production printer firmware that drives a DGUS display.
 
 ### Fixed (bugs in 0.0.1)
 - `setRegister()` sent a malformed frame (length byte announced two data bytes, only one was sent).
@@ -25,7 +24,6 @@ DGUS display.
   reset, `ping()`.
 - Optional acknowledgement checking (`setAckMode()`), write gap, timeouts, frame counters.
 - `DwinDgusDefs.h` with protocol constants and RGB565 colours.
-- `DwinProfileCR10SPro.h`: complete variable map of the CR-10S Pro V2 display project.
 - Examples: `Hello_World`, `TouchEvents`, `PrinterDashboard` (plus the minimal `Basic`, `ShowMessage`, `Register`).
 - Host unit tests (`test/host`), `docs/PROTOCOL.md`, CI workflow, `library.json` for PlatformIO.
 

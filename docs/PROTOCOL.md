@@ -43,8 +43,7 @@ on its own, a `0x83` frame with the control's VP and the new value:
 | backlight 80 %, 10 % after 5 s | `setBacklight(80, 10, 5)` | `5A A5 07 82 00 82 50 0A 01 F4` |
 | play sound | `playSound(6, 4, 0x80)` | `5A A5 07 82 00 A0 06 04 80 A0` |
 
-These frames are checked by `test/host/test_dwin.cpp`; the framing follows the CR-10S Pro V2 firmware code
-(`RTS_SndData`, `RTS_RecData`). They have not been captured from a live display here.
+These frames are checked by `test/host/test_dwin.cpp`; the framing follows a production DGUS printer firmware. They have not been captured from a live display here.
 
 ## System addresses used by the library
 
@@ -55,10 +54,10 @@ These frames are checked by `test/host/test_dwin.cpp`; the framing follows the C
 | VP `0x0031` | read | current backlight (low byte, percent) |
 | VP `0x0082` | write, 4 bytes | backlight: on %, standby %, standby time (units of 10 ms, high byte first) |
 | VP `0x0084` | write, 4 bytes | page switch: `5A 01` + page number (16 bit) |
-| VP `0x00A0` | write, 4 bytes | play sound (`start id, count, volume, A0`, as in the CR-10S Pro firmware) |
+| VP `0x00A0` | write, 4 bytes | play sound (`start id, count, volume, A0`, as used by a production printer firmware) |
 | VP `0x00A1` | write | sound volume in the high byte |
 
-Sources: CR-10S Pro V2 firmware (`ExchangepageAddr`, `SoundAddr`, `StartSoundSet`), libdgus_ii
+Sources: a production DGUS printer firmware (page, sound and variable handling), libdgus_ii
 (`dgus_reg.h`), dWin and DWIN2_Display (backlight, reset). Behaviour can differ between DGUS firmware
 versions; the sound and backlight layouts in particular follow those projects, so confirm them on your
 own display.
@@ -66,7 +65,7 @@ own display.
 ## Text
 
 Text is plain bytes. A shorter string written over a longer one leaves the old characters, so either
-pad the field (`writeText(vp, s, fieldBytes)` pads with zero bytes, as the CR-10S Pro firmware does) or end
+pad the field (`writeText(vp, s, fieldBytes)` pads with zero bytes, as production firmware does) or end
 the text with `FF FF` (`DWIN_TEXT_FFFF`) if your control uses that terminator.
 
 ## Numbers

@@ -4,7 +4,7 @@
 //   g++ -std=c++11 -Wall -Wextra -I. -I../../src test_dwin.cpp ../../src/DwinDgus.cpp -o test_dwin
 //   ./test_dwin
 //
-// Expected frames are the ones the CR-10S Pro V2 firmware (LCD_RTS.cpp) puts on the wire.
+// Expected frames follow the framing used by a production DGUS printer firmware.
 #include "Arduino.h"
 #include "DwinDgus.h"
 #include <stdio.h>

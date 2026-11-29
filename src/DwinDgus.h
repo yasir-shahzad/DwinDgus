@@ -90,7 +90,7 @@ public:
     void setCallback(VarCallback cb, void* user = nullptr);
 
     /**
-     * Route frames of one variable address to @p cb (Marlin-style address table).
+     * Route frames of one variable address to @p cb (address table).
      * @return false if the table is full (see DWIN_MAX_HANDLERS) or cb is null.
      */
     bool attachHandler(uint16_t addr, VarCallback cb, void* user = nullptr);
@@ -195,7 +195,7 @@ public:
     /** Backlight off / back to the last brightness set. */
     DwinStatus sleep();
     DwinStatus wake();
-    /** Play track(s) from the display's sound memory (layout used by the CR-10S Pro firmware). */
+    /** Play track(s) from the display's sound memory (4-byte trigger layout, see docs/PROTOCOL.md). */
     DwinStatus playSound(uint8_t startId, uint8_t trackCount = 1, uint8_t volume = 0x80);
     /** Set the sound volume 0-255. */
     DwinStatus setVolume(uint8_t volume);

@@ -4,8 +4,7 @@
  * The display reports touches by itself: a touch control with "return key code"
  * (or a data input / slider / keypad) sends a frame holding the new value of its
  * variable pointer (VP).  The library parses those frames and calls the function
- * you attached to that VP - the same idea as the address table in the CR-10S Pro
- * firmware, without a big switch statement.
+ * you attached to that VP - an address table instead of a big switch statement.
  *
  * This sketch:
  *   - toggles the board LED when the button on VP 0x1100 is pressed (value 1) and

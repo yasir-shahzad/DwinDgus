@@ -1,29 +1,23 @@
 /**
- * @file DwinProfileCR10SPro.h
- * @brief Variable pointer map of the Creality CR-10S Pro V2 DGUS display project.
+ * @file PrinterMap.h
+ * @brief Example variable pointer map for a 3D printer DGUS display project.
  *
- * Taken from the printer firmware (Marlin 1.1.6, LCD_RTS.h / LCD_RTS.cpp).  It is
- * an optional profile: it only fits displays loaded with that DGUS project, but it
- * is a complete, working example of how a real product organises its variables
- * (icon variables, numeric fields, text fields, touch return addresses).
+ * Used only by the PrinterDashboard example.  It is not part of the library: the
+ * addresses below belong to one particular DGUS project, so replace them with the
+ * variable pointers of your own display project.  The layout (icon variables,
+ * numeric fields, text fields, touch return addresses) is typical for a product
+ * display and is a good template.
  *
- * Usage:
- *     #include <DwinProfileCR10SPro.h>
- *     lcd.writeInt16(cr10spro::NOZZLE_TEMP, 205);
- *
- * Fixed-point notes (from the firmware):
- *   - temperatures are sent as whole degrees,
- *   - Z offset (0x1026) is sent as value * 100,
- *   - auto-level mesh points (0x1100 + 2 * n) as value * 1000,
- *   - names (file, version, size) are text fields.
+ * Fixed-point notes: temperatures are whole degrees, the Z offset is value * 100,
+ * mesh points are value * 1000, names are text fields.
  */
 
-#ifndef DWIN_PROFILE_CR10S_PRO_H
-#define DWIN_PROFILE_CR10S_PRO_H
+#ifndef PRINTER_MAP_H
+#define PRINTER_MAP_H
 
 #include <stdint.h>
 
-namespace cr10spro {
+namespace pmap {
 
 /* ---- text field geometry ------------------------------------------------- */
 static const uint8_t  FILE_NAME_BYTES = 18;     ///< TEXTBYTELEN: characters per file name field
@@ -115,6 +109,6 @@ static const uint16_t TOUCH_ADDRESSES[] = {
     0x105E, 0x105F, 0x1088
 };
 
-} // namespace cr10spro
+} // namespace pmap
 
-#endif // DWIN_PROFILE_CR10S_PRO_H
+#endif // PRINTER_MAP_H

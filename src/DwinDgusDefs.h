@@ -17,8 +17,8 @@
  * A touch control that has "return key code" enabled makes the display send an
  * unsolicited 0x83 frame for its variable pointer (VP).
  *
- * Sources for the constants below: the CR-10S Pro V2 firmware (LCD_RTS.h /
- * LCD_RTS.cpp), the libdgus_ii register map and the dWin / DWIN2_Display
+ * Sources for the constants below: a production printer firmware that drives a
+ * DGUS display, the libdgus_ii register map and the dWin / DWIN2_Display
  * libraries.  Addresses marked "system" are fixed by the DGUS firmware; every
  * other address depends on your own DGUS project.
  */

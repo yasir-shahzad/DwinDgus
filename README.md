@@ -1,8 +1,8 @@
 # DwinDgus
 
 Arduino library for **DWIN DGUS II / T5L serial HMI displays**. It covers the whole serial protocol
-(register and variable read/write, touch events, pages, backlight, sound) and is built on what runs in a
-real product: the DGUS display code of the Creality CR-10S Pro V2 printer firmware.
+(register and variable read/write, touch events, pages, backlight, sound) and is built on patterns taken from a
+real product: the DGUS display code of a production 3D printer firmware.
 
 - Works with any Arduino `Stream`: `HardwareSerial`, `SoftwareSerial`, ESP32 UARTs, STM32, RP2040, USB CDC
 - Non-blocking receiver with resynchronisation, so noise or a half frame never hangs the sketch
@@ -67,7 +67,7 @@ reliable only up to about 57600.
 |---|---|
 | [`Hello_World`](examples/Hello_World/Hello_World.ino) | ping, backlight, page switch and read-back, text, integers, fixed point, `printf` text, sound |
 | [`TouchEvents`](examples/TouchEvents/TouchEvents.ino) | handler table for button, slider and keypad, default callback, writing from a handler |
-| [`PrinterDashboard`](examples/PrinterDashboard/PrinterDashboard.ino) | temperatures, progress, time, SD file list, status icons, stop / pause / resume, change-only updates; modelled on the CR-10S Pro V2 firmware |
+| [`PrinterDashboard`](examples/PrinterDashboard/PrinterDashboard.ino) | temperatures, progress, time, SD file list, status icons, stop / pause / resume, change-only updates |
 | [`Basic`](examples/Basic/Basic.ino), [`ShowMessage`](examples/ShowMessage/ShowMessage.ino), [`Register`](examples/Register/Register.ino) | the smallest possible sketches |
 
 ## API overview
@@ -97,8 +97,8 @@ All write and read functions return a `DwinStatus`: `DWIN_OK`, `DWIN_TIMEOUT`, `
 `writeTextList(baseVp, strideWords, items, count, fieldBytes)`
 
 `fieldBytes` is the size of the display field: the text is padded with zero bytes up to it (and cut if
-longer) so characters of an earlier, longer text do not stay on screen. This is the method the CR-10S Pro
-firmware uses for file names.
+longer) so characters of an earlier, longer text do not stay on screen. Production firmware uses this
+for file names.
 
 **Reading**
 
@@ -123,9 +123,9 @@ The library talks to a display; what appears on it is defined by your DGUS proje
 the DWIN DGUS tool). Every control there has a variable pointer (VP) that you use as the address in
 `writeWord()`, `writeText()` and `attachHandler()`.
 
-An optional profile with the complete variable map of the CR-10S Pro V2 project is included:
-`#include <DwinProfileCR10SPro.h>` (namespace `cr10spro`). It only matches a display flashed with that
-project, but it is a full real-world address map and is used by the `PrinterDashboard` example.
+The `PrinterDashboard` example shows a complete real-world address map in
+[`PrinterMap.h`](examples/PrinterDashboard/PrinterMap.h). It belongs to one specific display project; copy the
+structure and replace the addresses with yours.
 
 ## Behaviour to know
 
@@ -146,11 +146,11 @@ g++ -std=c++11 -Wall -Wextra -I. -I../../src test_dwin.cpp ../../src/DwinDgus.cp
 ```
 
 A small Arduino shim and a mock serial port let the protocol layer run on a PC. The expected frames
-(page switch, sound, text, reads) follow the framing used in the CR-10S Pro V2 firmware code.
+(page switch, sound, text, reads) follow the framing used by a production DGUS printer firmware.
 
 ## Credits
 
-Protocol facts and addresses come from the CR-10S Pro V2 Marlin firmware (`LCD_RTS.h`, `LCD_RTS.cpp`)
+Protocol facts and addresses come from a production Marlin-based printer firmware
 and from the open source libraries
 [akkoyun/dWin](https://github.com/akkoyun/dWin),
 [pervu/DWIN2_Display](https://github.com/pervu/DWIN2_Display) and
